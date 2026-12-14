@@ -1,10 +1,14 @@
 package com.qwertycamedy.entity;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -29,6 +33,13 @@ public class Student {
 
     @Column(name = "email", length = 255)
     private String email;
+
+    @OneToOne(mappedBy = "student", cascade = CascadeType.ALL)
+    private Address address;
+
+    @ManyToOne
+    @JoinColumn(name = "group_id")
+    private Group group;
 
     public Student() {
     }
@@ -72,6 +83,14 @@ public class Student {
         return email;
     }
 
+    public Address getAddress() {
+        return address;
+    }
+
+    public Group getGroup() {
+        return group;
+    }
+
     public void setId(int id) {
         this.id = id;
     }
@@ -96,6 +115,15 @@ public class Student {
         this.email = email;
     }
 
+    public void setAddress(Address address) {
+        this.address = address;
+        address.setStudent(this);
+    }
+
+    public void setGroup(Group group) {
+        this.group = group;
+    }
+
     @Override
     public String toString() {
         return "Student{" +
@@ -105,6 +133,7 @@ public class Student {
                 "\n middleName=" + middleName +
                 "\n lastName=" + lastName +
                 "\n email=" + email +
+                "\n groupNumber=" + group.getGroupNumber() +
                 "\n}";
     }
 }
