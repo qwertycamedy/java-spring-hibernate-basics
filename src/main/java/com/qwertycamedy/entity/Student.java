@@ -1,5 +1,7 @@
 package com.qwertycamedy.entity;
 
+import java.util.List;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -7,6 +9,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
@@ -40,6 +44,14 @@ public class Student {
     @ManyToOne
     @JoinColumn(name = "group_id")
     private Group group;
+
+    @ManyToMany
+    @JoinTable(
+        name = "students_sections",
+        joinColumns = @JoinColumn(name = "student_id"),
+        inverseJoinColumns = @JoinColumn(name = "section_id")
+    )
+    private List<Section> sections;
 
     public Student() {
     }
@@ -91,6 +103,10 @@ public class Student {
         return group;
     }
 
+    public List<Section> getSections() {
+        return sections;
+    }
+
     public void setId(int id) {
         this.id = id;
     }
@@ -124,6 +140,10 @@ public class Student {
         this.group = group;
     }
 
+    public void setSections(List<Section> sections) {
+        this.sections = sections;
+    }
+
     @Override
     public String toString() {
         return "Student{" +
@@ -133,7 +153,6 @@ public class Student {
                 "\n middleName=" + middleName +
                 "\n lastName=" + lastName +
                 "\n email=" + email +
-                "\n groupNumber=" + group.getGroupNumber() +
                 "\n}";
     }
 }
