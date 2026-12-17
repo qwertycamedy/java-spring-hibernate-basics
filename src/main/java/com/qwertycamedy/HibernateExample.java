@@ -27,37 +27,46 @@ public class HibernateExample {
         try {
             entityManager.getTransaction().begin();
 
-            // Section basketball = new Section(SectionType.BASKETBALL);
-            // Section football = new Section(SectionType.FOOTBALL);
-            // Section voleyball = new Section(SectionType.VOLEYBALL);
+            // Student student1 = new Student(21, "Iliyas", "Kai", "kai@ma.ro");
 
-            // entityManager.persist(basketball);
-            // entityManager.persist(football);
-            // entityManager.persist(voleyball);
+            // Address address1 = new Address("Altynsarina", 6, 2);
+            // student1.setAddress(address1);
 
-            // Student student1 = new Student(21, "student1", "student1", "student1@mail.ru");
-            // Student student2 = new Student(21, "student2", "student2", "student2@mail.ru");
-            // Student student3 = new Student(21, "student3", "student3", "student3@mail.ru");
+            // Group group1 = new Group("2011", FacultyType.CHEMISTRY);
+            // group1.addStudentToGroup(student1);
 
-            // student1.setSections(Arrays.asList(basketball, football));
-            // student2.setSections(Arrays.asList(basketball));
-            // student3.setSections(Arrays.asList(voleyball));
+            // Student student2 = new Student(21, "Sabr", "Dum", "sab@ma.ro");
+
+            // Address address2 = new Address("Abaya", 1, 12);
+            // student2.setAddress(address2);
+
+            // Group group2 = new Group("2009", FacultyType.IT);
+            // group2.addStudentToGroup(student2);
+
+            // Section section = new Section(SectionType.BASKETBALL);
+            // section.setStudents(Arrays.asList(student1, student2));
 
             // entityManager.persist(student1);
             // entityManager.persist(student2);
-            // entityManager.persist(student3);
+            // entityManager.persist(address1);
+            // entityManager.persist(address2);
+            // entityManager.persist(group1);
+            // entityManager.persist(group2);
+            // entityManager.persist(section);
 
-            // Student student = entityManager.find(Student.class, 25);
-            // System.out.println(student);
-            // System.out.println(student.getSections());
+            // Section section = entityManager.find(Section.class, 4);
+            // System.out.println(section);
 
-            // Section section = entityManager.find(Section.class, 1);
-            // section.setStudents(Collections.emptyList());
-            // entityManager.merge(section);
+            // List<Student> students = section.getStudents();
 
-            Section section = entityManager.find(Section.class, 2);
-            section.setStudents(Collections.emptyList());
-            entityManager.merge(section);
+            // for (Student student : students) {
+            //     System.out.println(student);
+            // }
+
+            Student student = entityManager.find(Student.class, 13);
+            System.out.println(student);
+            System.out.println(student.getAddress());
+            System.out.println(student.getGroup());
 
             entityManager.getTransaction().commit();
         } catch (Exception error) {
